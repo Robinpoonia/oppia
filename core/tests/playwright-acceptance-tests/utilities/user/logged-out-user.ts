@@ -71,6 +71,7 @@ const createAccountButton = '.create-account-btn';
 const validityInfoTextSelector = '.guide-text';
 
 const explorationTitleSelector = '.e2e-test-exp-summary-tile-title';
+const collectionPlayerTitleSelector = '.oppia-collection-player-title-font';
 const lessonInfoTextSelector = '.e2e-test-lesson-info-header';
 const previousCardButton = '.e2e-test-back-button';
 const mainContentSelector = '.e2e-test-main-content';
@@ -2434,6 +2435,41 @@ export class LoggedOutUser extends BaseUser {
     verifyURL: boolean = true
   ): Promise<void> {
     await this.goto(communityLibraryUrl, verifyURL);
+  }
+
+  /**
+   * Checks that an exploration with the given title is shown in the community
+   * library.
+   * @param {string} explorationTitle - The expected exploration title.
+   */
+  async expectExplorationToBePresentInLibrary(
+    explorationTitle: string
+  ): Promise<void> {
+    await expect(
+      this.page
+        .locator(explorationTitleSelector)
+        .filter({hasText: explorationTitle})
+        .first()
+    ).toBeVisible();
+  }
+
+  /**
+   * Navigates to a collection player page.
+   * @param {string} collectionId - The collection ID.
+   */
+  async navigateToCollectionPage(collectionId: string): Promise<void> {
+    await this.goto(`${baseUrl}/collection/${collectionId}`);
+  }
+
+  /**
+   * Checks the title shown on a collection player page.
+   * @param {string} collectionTitle - The expected collection title.
+   */
+  async expectCollectionTitleToBe(collectionTitle: string): Promise<void> {
+    await this.expectTextContentToContain(
+      collectionPlayerTitleSelector,
+      collectionTitle
+    );
   }
 
   /**
