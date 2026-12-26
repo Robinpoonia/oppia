@@ -57,8 +57,8 @@ test.describe('Super Admin', function () {
     );
 
     await superAdmin.generateAndPublishDummyExplorations(2, 2);
-    await superAdmin.navigateToCreatorDashboardPage();
-    await superAdmin.expectNumberOfExplorationsToBe(2);
+    await superAdmin.navigateToCreatorDashboardInSuperAdminPage();
+    await superAdmin.expectNumberOfExplorationsInCreatorDashboardPageToBe(2);
 
     await superAdmin.generateDummySkill();
     await superAdmin.expectSkillInTopicsAndSkillsDashboard('Dummy Skill');

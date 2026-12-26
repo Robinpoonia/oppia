@@ -512,7 +512,9 @@ export class SuperAdmin extends LoggedInUser {
    * Checks the total number of explorations on the creator dashboard.
    * @param {number} number - The expected exploration count.
    */
-  async expectNumberOfExplorationsToBe(number: number): Promise<void> {
+  async expectNumberOfExplorationsInCreatorDashboardPageToBe(
+    number: number
+  ): Promise<void> {
     await expect
       .poll(async () =>
         this.page.locator(explorationSummaryTileTitleSelector).count()
@@ -523,7 +525,7 @@ export class SuperAdmin extends LoggedInUser {
   /**
    * Navigates to the creator dashboard.
    */
-  async navigateToCreatorDashboardPage(): Promise<void> {
+  async navigateToCreatorDashboardInSuperAdminPage(): Promise<void> {
     await this.goto(creatorDashboardUrl);
   }
 
